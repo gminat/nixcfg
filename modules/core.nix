@@ -66,6 +66,7 @@ top@{ inputs, ... }:
         libgcc
         gcc
         llvm
+        ouch
         xwayland-satellite
         grim
         slurp

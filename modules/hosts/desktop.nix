@@ -180,6 +180,7 @@ in
             temurin-bin-8
           ];
         })
+        sox
         amdgpu_top
         kdePackages.plasma-systemmonitor
         thunderbird
