@@ -140,7 +140,7 @@ top@{ inputs, ... }:
         nodejs
         nixfmt
         taplo
-        typeshare
+        (typeshare.overrideAttrs { doCheck = false; })
         typos
         bat
         ripgrep

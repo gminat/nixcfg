@@ -221,6 +221,8 @@
             rust-lang.rust-analyzer
             jnoortheen.nix-ide
             tamasfe.even-better-toml
+            myriad-dreamin.tinymist
+            tomoki1207.pdf
           ];
           userSettings = {
             "security.workspace.trust.untrustedFiles" = "open";

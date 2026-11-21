@@ -23,6 +23,7 @@
         helix
         jujutsu
         gnumake
+        pkg-config
         cmake
       ];
 
@@ -83,6 +84,8 @@
           "microsoft-office"
           "jetbrains-toolbox"
           "obs"
+          "claude"
+          "helium-browser"
         ];
 
         masApps = {
@@ -105,7 +108,7 @@
         raycast = "Raycast";
       };
 
-      omniwmDefaults = builtins.fromTOML (builtins.readFile ./omniwm-defaults.toml);
+      omniwmDefaults = fromTOML (builtins.readFile ../omniwm.toml);
 
       numbered =
         prefix: f:
@@ -256,10 +259,11 @@
         spotify
         signal-desktop
         obsidian
-        claude-code
         vesktop
         raycast
+        protonmail-desktop
         nom
+        spicetify-cli
         docker
         docker-compose
         colima

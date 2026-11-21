@@ -1,8 +1,13 @@
 {
   flake.modules.homeManager.shell =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     let
       openCommand = if pkgs.stdenv.hostPlatform.isDarwin then "open" else "xdg-open";
+      zedCommand =
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          ''^"${config.home.homeDirectory}/Applications/Home Manager Apps/Zed.app/Contents/MacOS/cli"''
+        else
+          "zeditor";
     in
     {
       programs.direnv = {
@@ -13,11 +18,10 @@
 
       programs.nushell = {
         enable = true;
-        # rustc drops rustc-ice-*.txt in the cwd on an internal compiler error;
-        # "0" is the documented opt-out.
+        loadSessionVariables = true;
         environmentVariables.RUSTC_ICE = "0";
         shellAliases = {
-          zed = "zeditor";
+          zed = zedCommand;
           cd = "z";
           cat = "bat";
           "dstopall" = "docker ps -q | lines | each { |id| docker stop $id }";
