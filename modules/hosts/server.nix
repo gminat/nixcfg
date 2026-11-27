@@ -69,7 +69,6 @@ in
               "@nix" = subvol "/nix";
               "@home" = subvol "/home";
               "@log" = subvol "/var/log";
-              "@srv" = subvol "/srv";
             };
           };
         };
