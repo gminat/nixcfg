@@ -3,6 +3,7 @@ let
   nixos = config.flake.modules.nixos;
   sshKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMV/7uSAmR0dMbFDC1+10FbSEembAoNgRWAjHDmFoBNf gabriel@minatel.dev"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKoIJOXJxo8qvxwGL/c2IFvNgNlXEI6564fcwVYAJhfE gabriel@minatel.dev"
   ];
 in
 {
