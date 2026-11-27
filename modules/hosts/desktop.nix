@@ -170,6 +170,9 @@ in
         spotifywm
         onlyoffice-desktopeditors
         krita
+        protonmail-desktop
+        proton-vpn
+        lunar-client
         kdePackages.kdenlive
         stremio-linux-shell
         temurin-bin-21

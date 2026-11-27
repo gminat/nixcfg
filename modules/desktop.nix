@@ -14,6 +14,12 @@
 
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
+      programs.appimage = {
+        enable = true;
+        binfmt = true;
+        package = pkgs.appimage-run.override { extraPkgs = pkgs: [ pkgs.icu ]; };
+      };
+
       xdg.portal = {
         enable = true;
         extraPortals = [

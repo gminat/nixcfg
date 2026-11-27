@@ -16,10 +16,14 @@
         enableNushellIntegration = true;
       };
 
+      programs.nix-your-shell = {
+        enable = true;
+        enableNushellIntegration = true;
+      };
+
       programs.nushell = {
         enable = true;
         loadSessionVariables = true;
-        environmentVariables.RUSTC_ICE = "0";
         shellAliases = {
           zed = zedCommand;
           cd = "z";
