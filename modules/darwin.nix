@@ -39,6 +39,12 @@
         "/opt/homebrew/sbin"
       ];
 
+      system.defaults.dock = {
+        wvous-bl-corner = 4;
+        wvous-br-corner = 2;
+        wvous-tr-corner = 5;
+      };
+
       system.defaults.CustomUserPreferences."com.apple.loginwindow" = {
         TALLogoutSavesState = false;
         LoginwindowLaunchesRelaunchApps = false;

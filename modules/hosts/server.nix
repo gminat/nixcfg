@@ -154,6 +154,12 @@ in
       security.sudo.wheelNeedsPassword = false;
       environment.shells = [ pkgs.nushell ];
 
+      containers = {
+        arhan = {
+          
+        };
+      };
+
       nix.settings = {
         experimental-features = [
           "nix-command"
