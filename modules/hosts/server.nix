@@ -195,6 +195,7 @@ in
       nixos.server-disks
       nixos.server-host
       nixos.vaultwarden
+      nixos.headscale
     ];
   };
 }
