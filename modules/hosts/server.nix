@@ -113,7 +113,7 @@ in
       imports = [ ./_server/hardware-configuration.nix ];
 
       nixpkgs.hostPlatform = "x86_64-linux";
-      networking.hostName = "ns517085";
+      networking.hostName = "caritas";
       system.stateVersion = "26.05";
       time.timeZone = "UTC";
 
@@ -197,6 +197,7 @@ in
       nixos.vaultwarden
       nixos.headscale
       nixos.tailscale-exit-node
+      nixos.stalwart
     ];
   };
 }

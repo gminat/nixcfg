@@ -79,7 +79,7 @@ top:
           Port = 10022;
           SetEnv.TERM = "xterm-256color";
         };
-        settings.server = {
+        settings.caritas = {
           HostName = top.config.flake.serverAddress.ipv4;
           User = "gabriel";
           SetEnv.TERM = "xterm-256color";

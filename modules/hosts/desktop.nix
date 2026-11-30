@@ -51,7 +51,7 @@ in
   flake.modules.nixos.desktop-host =
     { ... }:
     {
-      networking.hostName = "nixos";
+      networking.hostName = "industria";
       system.stateVersion = "25.11";
 
       services.keyd = {
