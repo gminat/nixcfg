@@ -4,6 +4,7 @@ let
   sshKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMV/7uSAmR0dMbFDC1+10FbSEembAoNgRWAjHDmFoBNf gabriel@minatel.dev"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKoIJOXJxo8qvxwGL/c2IFvNgNlXEI6564fcwVYAJhfE gabriel@minatel.dev"
+    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOaQl+6c95Y1pDqRwLU1c4jQVcJ6cuI5woLcJuqV8YhTtTe2cqLbfkZhWcs7DfiTA7C4SG35Op1Hde0tkIf0Bh8="
   ];
   address = config.flake.serverAddress;
 in
