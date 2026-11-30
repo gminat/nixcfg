@@ -1,8 +1,10 @@
-{
+top: {
+  flake.headscaleUrl = "https://headscale.minatel.dev";
+
   flake.modules.nixos.headscale =
-    { config, ... }:
+    { config, lib, ... }:
     let
-      domain = "headscale.minatel.dev";
+      domain = lib.removePrefix "https://" top.config.flake.headscaleUrl;
       cfg = config.services.headscale;
     in
     {
@@ -11,7 +13,7 @@
         address = "127.0.0.1";
         port = 8080;
         settings = {
-          server_url = "https://${domain}";
+          server_url = top.config.flake.headscaleUrl;
           dns = {
             magic_dns = true;
             base_domain = "tail.minatel.dev";

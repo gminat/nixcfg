@@ -196,6 +196,7 @@ in
       nixos.server-host
       nixos.vaultwarden
       nixos.headscale
+      nixos.tailscale-exit-node
     ];
   };
 }

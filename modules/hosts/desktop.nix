@@ -206,6 +206,7 @@ in
       nixos.ollama
       nixos.hardware
       nixos.desktop-host
+      nixos.tailscale
 
       inputs.niri.nixosModules.niri
       inputs.home-manager.nixosModules.home-manager

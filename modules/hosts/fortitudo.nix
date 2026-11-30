@@ -30,6 +30,7 @@ in
       darwin.core
       darwin.homebrew
       darwin.fortitudo-host
+      darwin.tailscale
 
       inputs.home-manager.darwinModules.home-manager
       {
