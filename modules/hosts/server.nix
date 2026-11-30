@@ -5,8 +5,14 @@ let
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMV/7uSAmR0dMbFDC1+10FbSEembAoNgRWAjHDmFoBNf gabriel@minatel.dev"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKoIJOXJxo8qvxwGL/c2IFvNgNlXEI6564fcwVYAJhfE gabriel@minatel.dev"
   ];
+  address = config.flake.serverAddress;
 in
 {
+  flake.serverAddress = {
+    ipv4 = "158.69.26.57";
+    ipv6 = "2607:5300:60:7f39::1";
+  };
+
   flake.modules.nixos.server-disks =
     { ... }:
     let
@@ -115,8 +121,8 @@ in
       systemd.network.networks."10-wan" = {
         matchConfig.MACAddress = "34:5a:60:01:5c:6c";
         address = [
-          "158.69.26.57/24"
-          "2607:5300:60:7f39::1/64"
+          "${address.ipv4}/24"
+          "${address.ipv6}/64"
         ];
         routes = [
           { Gateway = "158.69.26.254"; }
@@ -193,6 +199,7 @@ in
       inputs.disko.nixosModules.disko
       nixos.server-disks
       nixos.server-host
+      nixos.vaultwarden
     ];
   };
 }

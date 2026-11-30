@@ -21,6 +21,10 @@ top@{ inputs, ... }:
         "8.8.8.8"
       ];
       services.nscd.enableNsncd = true;
+      networking.hosts = with top.config.flake.serverAddress; {
+        ${ipv4} = [ "server" ];
+        ${ipv6} = [ "server" ];
+      };
 
       time.timeZone = top.config.flake.timeZone;
       i18n.defaultLocale = "en_US.UTF-8";

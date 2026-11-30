@@ -36,9 +36,7 @@
 
       boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
-      boot.initrd.systemd.enable = true;
       boot.consoleLogLevel = 0;
-      boot.initrd.verbose = false;
       boot.kernelParams = [
         "quiet"
         "splash"

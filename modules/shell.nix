@@ -1,3 +1,4 @@
+top:
 {
   flake.modules.homeManager.shell =
     { pkgs, config, ... }:
@@ -73,6 +74,11 @@
           HostName = "server.purduehackers.com";
           User = "gabriel";
           Port = 10022;
+          SetEnv.TERM = "xterm-256color";
+        };
+        settings.server = {
+          HostName = top.config.flake.serverAddress.ipv4;
+          User = "gabriel";
           SetEnv.TERM = "xterm-256color";
         };
       };

@@ -197,7 +197,7 @@
             valid = true;
           };
           useAutoLocation = true;
-          wallpaperFillMode = "Fit";
+          wallpaperFillMode = "Fill";
           widgetBackgroundColor = "s";
         };
 
