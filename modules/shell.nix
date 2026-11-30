@@ -70,8 +70,8 @@ top:
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
-        settings."server.purduehackers.com" = {
-          HostName = "server.purduehackers.com";
+        settings.ph = {
+          HostName = "phack.sh";
           User = "gabriel";
           Port = 10022;
           SetEnv.TERM = "xterm-256color";
@@ -79,6 +79,11 @@ top:
         settings.server = {
           HostName = top.config.flake.serverAddress.ipv4;
           User = "gabriel";
+          SetEnv.TERM = "xterm-256color";
+        };
+        settings.data = {
+          HostName = "data.cs.purdue.edu";
+          User = "gminatel";
           SetEnv.TERM = "xterm-256color";
         };
       };
