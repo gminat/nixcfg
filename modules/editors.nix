@@ -134,6 +134,7 @@
 
       programs.zed-editor = lib.mkIf guiEditors {
         enable = true;
+        package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin pkgs.brewCasks.zed;
         extensions = [
           "catppuccin"
           "nix"

@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
   flake.modules.darwin.core =
     { lib, pkgs, ... }:
@@ -75,23 +75,8 @@
           upgrade = false;
         };
 
-        taps = [
-          {
-            name = "BarutSRB/tap";
-            trusted = true;
-          }
-        ];
-
         casks = [
-          "bitwarden"
-          "ticktick"
-          "linearmouse"
-          "omniwm"
           "microsoft-office"
-          "jetbrains-toolbox"
-          "obs"
-          "claude"
-          "helium-browser"
         ];
 
         masApps = {
@@ -111,7 +96,7 @@
         omniwm = "OmniWM";
         ticktick = "TickTick";
         linearmouse = "LinearMouse";
-        raycast = "Raycast";
+        tinycast = "tinycast";
       };
 
       omniwmDefaults = fromTOML (builtins.readFile ../omniwm.toml);
@@ -198,6 +183,8 @@
         };
     in
     {
+      nixpkgs.overlays = [ inputs.brew-nix.overlays.default ];
+
       programs.nushell.extraEnv = ''
         use std/util "path add"
         path add [
@@ -266,7 +253,6 @@
         signal-desktop
         obsidian
         vesktop
-        raycast
         protonmail-desktop
         nom
         spicetify-cli
@@ -274,7 +260,15 @@
         docker-compose
         colima
         nh
-        # deno also ships a `dx` alias; dioxus wins.
+        brewCasks.tinycast
+        brewCasks.bitwarden
+        brewCasks.ticktick
+        brewCasks.linearmouse
+        brewCasks.omniwm
+        brewCasks.jetbrains-toolbox
+        brewCasks.obs
+        brewCasks.claude
+        brewCasks.helium-browser
         (lib.hiPrio dioxus-cli)
       ];
 

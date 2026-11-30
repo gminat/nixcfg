@@ -29,10 +29,13 @@ top:
           zed = zedCommand;
           cd = "z";
           cat = "bat";
-          "dstopall" = "docker ps -q | lines | each { |id| docker stop $id }";
         };
         extraConfig = ''
           $env.config.show_banner = false
+
+          def dstopall [] {
+            docker ps -q | lines | each { |id| docker stop $id }
+          }
 
           def cnew [name: string] {
             cargo new $"crates/($name)" --name $"(($env.PWD | path basename))-($name)" --lib
