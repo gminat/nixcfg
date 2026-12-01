@@ -264,7 +264,9 @@
         brewCasks.bitwarden
         brewCasks.ticktick
         brewCasks.linearmouse
-        brewCasks.omniwm
+        (brewCasks.omniwm.overrideAttrs {
+          postFixup = "find $out -name '._*' -delete";
+        })
         brewCasks.jetbrains-toolbox
         brewCasks.obs
         brewCasks.claude
