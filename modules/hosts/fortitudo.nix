@@ -31,6 +31,7 @@ in
       darwin.homebrew
       darwin.fortitudo-host
       darwin.tailscale
+      darwin.ollama
 
       inputs.home-manager.darwinModules.home-manager
       {

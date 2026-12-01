@@ -198,6 +198,8 @@ in
       nixos.headscale
       nixos.tailscale-exit-node
       nixos.stalwart
+      nixos.ollama
+      nixos.litellm
     ];
   };
 }

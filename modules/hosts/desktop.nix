@@ -203,7 +203,7 @@ in
       nixos.desktop
       nixos.desktop-mounts
       nixos.gaming
-      nixos.ollama
+      nixos.ollama-desktop
       nixos.hardware
       nixos.desktop-host
       nixos.tailscale
