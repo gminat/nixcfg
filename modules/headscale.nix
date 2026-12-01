@@ -27,8 +27,7 @@ top: {
                 [
                   "ollama"
                   "ollama.tail.minatel.dev"
-                  "rakazo"
-                  "rakazo.tail.minatel.dev"
+                  "rakazo.minatel.dev"
                 ];
             nameservers.global = [
               "1.1.1.1"
