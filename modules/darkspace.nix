@@ -1,6 +1,6 @@
 top:
 let
-  tailnet = top.config.flake.tailnet;
+  domain = "darkspace.minatel.dev";
   tokenFile = "/var/lib/darkspace-token";
   passkeyFile = "/var/lib/darkspace-passkey.json";
 in
@@ -22,14 +22,9 @@ in
 
       services.nginx = {
         enable = true;
-        virtualHosts.darkspace = {
-          serverAliases = [ "darkspace.tail.minatel.dev" ];
-          listen = [
-            {
-              addr = tailnet.caritas;
-              port = 80;
-            }
-          ];
+        virtualHosts.${domain} = {
+          enableACME = true;
+          forceSSL = true;
           locations."/" = {
             proxyPass = "http://127.0.0.1:${toString config.services.darkspace.port}";
             extraConfig = ''
@@ -39,5 +34,7 @@ in
           };
         };
       };
+
+      security.acme.acceptTerms = true;
     };
 }
