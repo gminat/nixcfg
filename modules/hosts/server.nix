@@ -148,6 +148,7 @@ in
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
           PermitRootLogin = "prohibit-password";
+          PubkeyAcceptedAlgorithms = "+ssh-mldsa44-ed25519@openssh.com";
         };
       };
 

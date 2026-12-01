@@ -82,6 +82,7 @@ top:
         settings.caritas = {
           HostName = top.config.flake.serverAddress.ipv4;
           User = "gabriel";
+          PubkeyAcceptedAlgorithms = "+ssh-mldsa44-ed25519@openssh.com";
           SetEnv.TERM = "xterm-256color";
         };
         settings.data = {
