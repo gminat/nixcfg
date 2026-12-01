@@ -1,4 +1,10 @@
 top: {
+  flake.tailnet = {
+    caritas = "100.64.0.3";
+    fortitudo = "100.64.0.1";
+    industria = null;
+  };
+
   flake.modules.nixos.tailscale =
     { ... }:
     {

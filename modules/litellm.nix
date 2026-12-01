@@ -1,6 +1,7 @@
 top:
 let
   ollama = top.config.flake.ollama;
+  tailnet = top.config.flake.tailnet;
   port = 4000;
 
   remote = order: ip: {
@@ -21,8 +22,8 @@ let
   };
 
   remotes = builtins.filter (d: d != null) [
-    (if ollama.hosts.industria != null then remote 1 ollama.hosts.industria else null)
-    (remote 2 ollama.hosts.fortitudo)
+    (if tailnet.industria != null then remote 1 tailnet.industria else null)
+    (remote 2 tailnet.fortitudo)
   ];
 
   local = {
@@ -46,8 +47,7 @@ in
     {
       services.litellm = {
         enable = true;
-        # LiteLLM has no master key. Only the firewall keeps it off the public IP.
-        host = "0.0.0.0";
+        host = "127.0.0.1";
         inherit port;
         environment = {
           SCARF_NO_ANALYTICS = "True";
@@ -70,6 +70,27 @@ in
         };
       };
 
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ port ];
+      services.nginx = {
+        enable = true;
+        virtualHosts.ollama = {
+          serverAliases = [ "ollama.tail.minatel.dev" ];
+          listen = [
+            {
+              addr = tailnet.caritas;
+              port = 80;
+            }
+          ];
+          locations."/" = {
+            proxyPass = "http://127.0.0.1:${toString port}";
+            extraConfig = ''
+              proxy_buffering off;
+              proxy_read_timeout 900s;
+              client_max_body_size 50m;
+            '';
+          };
+        };
+      };
+
+      networking.hosts.${tailnet.caritas} = [ "ollama" ];
     };
 }

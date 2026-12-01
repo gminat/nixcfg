@@ -17,6 +17,13 @@ top: {
           dns = {
             magic_dns = true;
             base_domain = "tail.minatel.dev";
+            extra_records = [
+              {
+                name = "ollama.tail.minatel.dev";
+                type = "A";
+                value = top.config.flake.tailnet.caritas;
+              }
+            ];
             nameservers.global = [
               "1.1.1.1"
               "2606:4700:4700::1111"

@@ -13,10 +13,6 @@ in
 {
   flake.ollama = {
     inherit model healthModel port;
-    hosts = {
-      fortitudo = "100.64.0.1";
-      industria = null;
-    };
   };
 
   flake.modules.nixos.ollama =
@@ -84,7 +80,7 @@ in
           "serve"
         ];
         EnvironmentVariables = commonEnv // {
-          OLLAMA_HOST = "${top.config.flake.ollama.hosts.fortitudo}:${toString port}";
+          OLLAMA_HOST = "${top.config.flake.tailnet.fortitudo}:${toString port}";
           OLLAMA_KEEP_ALIVE = "5m";
         };
         RunAtLoad = true;
