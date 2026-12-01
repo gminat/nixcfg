@@ -17,6 +17,11 @@
 
     import-tree.url = "github:vic/import-tree";
 
+    darkspace = {
+      url = "github:gmntl/darkspace";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

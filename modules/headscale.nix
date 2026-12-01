@@ -27,6 +27,8 @@ top: {
                 [
                   "ollama"
                   "ollama.tail.minatel.dev"
+                  "darkspace"
+                  "darkspace.tail.minatel.dev"
                   "rakazo.minatel.dev"
                 ];
             nameservers.global = [

@@ -201,6 +201,7 @@ in
       nixos.ollama
       nixos.litellm
       nixos.rakazo
+      nixos.darkspace
     ];
   };
 }

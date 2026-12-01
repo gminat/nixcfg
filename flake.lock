@@ -155,6 +155,26 @@
         "type": "github"
       }
     },
+    "darkspace": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796145885,
+        "narHash": "sha256-C7M8iNb3FNXVco+tc3BTcx5TfunGeA2x9+5e/TOMaKs=",
+        "owner": "gmntl",
+        "repo": "darkspace",
+        "rev": "3992e43fa814dad6c7474604a2f4b1e3297401d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gmntl",
+        "repo": "darkspace",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -596,6 +616,7 @@
         "bend": "bend",
         "brew-api": "brew-api",
         "brew-nix": "brew-nix",
+        "darkspace": "darkspace",
         "disko": "disko",
         "dms": "dms",
         "dsearch": "dsearch",
