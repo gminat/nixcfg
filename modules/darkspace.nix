@@ -6,23 +6,13 @@ let
 in
 {
   flake.modules.nixos.darkspace =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, ... }:
     {
       imports = [ top.inputs.darkspace.nixosModules.default ];
 
       services.darkspace = {
         enable = true;
         inherit tokenFile passkeyFile;
-        package =
-          top.inputs.darkspace.packages.${pkgs.stdenv.hostPlatform.system}.default.overridePythonAttrs
-            (old: {
-              makeWrapperArgs = lib.concatMap (lib.splitString " ") old.makeWrapperArgs;
-            });
       };
 
       systemd.services.darkspace.unitConfig.ConditionPathExists = [

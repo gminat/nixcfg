@@ -162,11 +162,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796145885,
-        "narHash": "sha256-C7M8iNb3FNXVco+tc3BTcx5TfunGeA2x9+5e/TOMaKs=",
+        "lastModified": 1796165086,
+        "narHash": "sha256-bg2ooqCpEj/Aot6dnpPX91VvTED9Uarb7gV/Wq5z3Ak=",
         "owner": "gmntl",
         "repo": "darkspace",
-        "rev": "3992e43fa814dad6c7474604a2f4b1e3297401d0",
+        "rev": "49de6de9c98ec968bb59235a51ad5c1071280183",
         "type": "github"
       },
       "original": {
