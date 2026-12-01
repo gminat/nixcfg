@@ -200,6 +200,7 @@ in
       nixos.stalwart
       nixos.ollama
       nixos.litellm
+      nixos.rakazo
     ];
   };
 }

@@ -10,6 +10,7 @@ let
       model = "openai/${ollama.model}";
       api_base = "http://${ip}:${toString ollama.port}/v1";
       api_key = "ollama";
+      allowed_openai_params = [ "reasoning_effort" ];
       inherit order;
       timeout = 300;
       stream_timeout = 60;
@@ -32,6 +33,7 @@ let
       model = "openai/${ollama.model}";
       api_base = "http://127.0.0.1:${toString ollama.port}/v1";
       api_key = "ollama";
+      allowed_openai_params = [ "reasoning_effort" ];
       order = 3;
       timeout = 900;
     };
@@ -59,7 +61,6 @@ in
           model_list = remotes ++ [ local ];
           router_settings = {
             num_retries = 2;
-            allowed_fails = 0;
             cooldown_time = 30;
           };
           general_settings = {
@@ -73,6 +74,7 @@ in
       services.nginx = {
         enable = true;
         virtualHosts.ollama = {
+          default = true;
           serverAliases = [ "ollama.tail.minatel.dev" ];
           listen = [
             {

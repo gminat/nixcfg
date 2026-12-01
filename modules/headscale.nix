@@ -17,13 +17,19 @@ top: {
           dns = {
             magic_dns = true;
             base_domain = "tail.minatel.dev";
-            extra_records = [
-              {
-                name = "ollama.tail.minatel.dev";
-                type = "A";
-                value = top.config.flake.tailnet.caritas;
-              }
-            ];
+            extra_records =
+              map
+                (name: {
+                  inherit name;
+                  type = "A";
+                  value = top.config.flake.tailnet.caritas;
+                })
+                [
+                  "ollama"
+                  "ollama.tail.minatel.dev"
+                  "rakazo"
+                  "rakazo.tail.minatel.dev"
+                ];
             nameservers.global = [
               "1.1.1.1"
               "2606:4700:4700::1111"
