@@ -3,7 +3,7 @@ let
   tailnet = top.config.flake.tailnet;
   domain = "rakazo.minatel.dev";
   version = "v0.16.0";
-  model = "gpt-oss-20b";
+  model = top.config.flake.ollama.name;
   webPort = 5173;
   env = {
     RAKAZO_IMAGE_TAG = version;

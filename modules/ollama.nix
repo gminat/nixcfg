@@ -1,6 +1,8 @@
 top:
 let
+  name = "assistant";
   model = "gpt-oss:20b";
+  gpuModel = "hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL";
   healthModel = "smollm2:135m";
   port = 11434;
   commonEnv = {
@@ -12,7 +14,13 @@ let
 in
 {
   flake.ollama = {
-    inherit model healthModel port;
+    inherit
+      name
+      model
+      gpuModel
+      healthModel
+      port
+      ;
   };
 
   flake.modules.nixos.ollama =
@@ -43,7 +51,7 @@ in
         host = "0.0.0.0";
         inherit port;
         loadModels = [
-          model
+          gpuModel
           healthModel
         ];
         environmentVariables = commonEnv // {

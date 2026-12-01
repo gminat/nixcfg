@@ -5,15 +5,15 @@ let
   port = 4000;
 
   remote = order: ip: {
-    model_name = "gpt-oss-20b";
+    model_name = ollama.name;
     litellm_params = {
-      model = "openai/${ollama.model}";
+      model = "openai/${ollama.gpuModel}";
       api_base = "http://${ip}:${toString ollama.port}/v1";
       api_key = "ollama";
       allowed_openai_params = [ "reasoning_effort" ];
       inherit order;
       timeout = 300;
-      stream_timeout = 60;
+      stream_timeout = 120;
     };
     model_info = {
       mode = "chat";
@@ -28,7 +28,7 @@ let
   ];
 
   local = {
-    model_name = "gpt-oss-20b";
+    model_name = ollama.name;
     litellm_params = {
       model = "openai/${ollama.model}";
       api_base = "http://127.0.0.1:${toString ollama.port}/v1";
