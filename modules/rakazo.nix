@@ -5,6 +5,7 @@ let
   version = "v0.16.0";
   model = top.config.flake.ollama.name;
   webPort = 5173;
+  composioKeyFile = "/var/lib/rakazo-composio-key";
   env = {
     RAKAZO_IMAGE_TAG = version;
     RAKAZO_COMPUTER_IMAGE_TAG = version;
@@ -31,6 +32,10 @@ in
       rakazo-compose = pkgs.writeShellScriptBin "rakazo-compose" ''
         ${lib.toShellVars env}
         export ${lib.concatStringsSep " " (builtins.attrNames env)}
+        if [ -r ${composioKeyFile} ]; then
+          COMPOSIO_API_KEY=$(<${composioKeyFile})
+          export COMPOSIO_API_KEY
+        fi
         exec ${pkgs.docker-compose}/bin/docker-compose -p rakazo -f ${composeFile} "$@"
       '';
     in
