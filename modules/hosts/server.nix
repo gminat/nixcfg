@@ -202,6 +202,9 @@ in
       nixos.litellm
       nixos.rakazo
       nixos.darkspace
+      nixos.adguardhome
+      nixos.open-webui
+      nixos.ntfy
     ];
   };
 }
