@@ -205,6 +205,8 @@ in
       nixos.adguardhome
       nixos.open-webui
       nixos.ntfy
+      nixos.restic
+      nixos.syncthing
     ];
   };
 }

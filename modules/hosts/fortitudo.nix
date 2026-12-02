@@ -21,6 +21,7 @@ in
       imports = [
         hm.core
         hm.darwin
+        hm.syncthing
       ];
     };
 

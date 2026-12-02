@@ -140,6 +140,7 @@ in
         hm.desktop
         hm.dms
         hm.dms-desktop
+        hm.syncthing
       ];
 
       programs.niri.config = lib.mkForce (
