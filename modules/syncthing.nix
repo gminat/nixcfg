@@ -7,10 +7,19 @@ let
     sync = {
       dir = "Sync";
       ignore = [ ];
+      clients = [
+        "industria"
+        "fortitudo"
+      ];
     };
     vaults = {
       dir = "Vaults";
       ignore = [ ".obsidian/workspace*.json" ];
+      clients = [
+        "industria"
+        "fortitudo"
+        "phone"
+      ];
     };
   };
   commonIgnores = [
@@ -47,22 +56,23 @@ let
     );
   clients = builtins.filter (n: n != hub) (builtins.attrNames ids);
   folderSettings =
-    base: devices: extra:
+    base: devicesOf: extra:
     builtins.mapAttrs (
       _: f:
       {
         path = "${base}/${f.dir}";
-        inherit devices;
+        devices = devicesOf f;
         ignorePatterns = commonIgnores ++ f.ignore;
       }
       // extra
-    ) folders;
+    );
 in
 {
   flake.syncthing = {
     caritas = null;
     industria = null;
     fortitudo = null;
+    phone = "XK3LSIU-SGSIFQ4-RYGGFMO-ML7KMKT-KWOTQV5-YSBFL3B-4KV3ED2-CLR3LA5";
   };
 
   flake.modules.nixos.syncthing =
@@ -73,12 +83,12 @@ in
         settings = {
           inherit options;
           devices = devicesFor clients;
-          folders = folderSettings config.services.syncthing.dataDir (known clients) {
+          folders = folderSettings config.services.syncthing.dataDir (f: known f.clients) {
             versioning = {
               type = "staggered";
               params.maxAge = toString (30 * 24 * 3600);
             };
-          };
+          } folders;
         };
       };
 
@@ -86,14 +96,24 @@ in
     };
 
   flake.modules.homeManager.syncthing =
-    { config, ... }:
+    {
+      config,
+      lib,
+      osConfig,
+      ...
+    }:
+    let
+      host = osConfig.networking.hostName;
+    in
     {
       services.syncthing = {
         enable = true;
         settings = {
           inherit options;
           devices = devicesFor [ hub ];
-          folders = folderSettings config.home.homeDirectory (known [ hub ]) { };
+          folders = folderSettings config.home.homeDirectory (_: known [ hub ]) { } (
+            lib.filterAttrs (_: f: builtins.elem host f.clients) folders
+          );
         };
       };
     };
