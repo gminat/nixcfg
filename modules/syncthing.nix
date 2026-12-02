@@ -69,9 +69,9 @@ let
 in
 {
   flake.syncthing = {
-    caritas = null;
+    caritas = "Z5GKJQS-TZSBVWP-N5PQV25-PCBB4ST-RAGLAAC-VBOLLCG-PXSDCGY-2J3FBQY";
     industria = null;
-    fortitudo = null;
+    fortitudo = "5RSNQ6S-74CNMJI-3SV34LF-ZG7DFIQ-VIL7NMP-CKHRD6M-JEEDAPJ-WK3QBA6";
     phone = "QYLFKVX-47DSAAO-TBOZSAC-LQ2Z7CB-2ZW7IHM-BIKXOO5-XGNRFWB-N54MCA2";
   };
 
