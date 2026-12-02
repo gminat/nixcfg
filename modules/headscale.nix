@@ -29,7 +29,9 @@ top: {
                   "ollama.tail.minatel.dev"
                   "darkspace.minatel.dev"
                   "rakazo.minatel.dev"
+                  "adguard"
                   "adguard.tail.minatel.dev"
+                  "chat"
                   "chat.tail.minatel.dev"
                 ];
             nameservers.global = [ top.config.flake.tailnet.caritas ];

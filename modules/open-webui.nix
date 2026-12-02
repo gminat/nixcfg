@@ -33,6 +33,7 @@ in
       services.nginx = {
         enable = true;
         virtualHosts.${domain} = {
+          serverAliases = [ "chat" ];
           listen = [
             {
               addr = tailnet.caritas;

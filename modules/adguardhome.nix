@@ -52,6 +52,7 @@ in
       services.nginx = {
         enable = true;
         virtualHosts.${domain} = {
+          serverAliases = [ "adguard" ];
           listen = [
             {
               addr = tailnet.caritas;
