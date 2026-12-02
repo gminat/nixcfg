@@ -72,7 +72,7 @@ in
     caritas = null;
     industria = null;
     fortitudo = null;
-    phone = "XK3LSIU-SGSIFQ4-RYGGFMO-ML7KMKT-KWOTQV5-YSBFL3B-4KV3ED2-CLR3LA5";
+    phone = "QYLFKVX-47DSAAO-TBOZSAC-LQ2Z7CB-2ZW7IHM-BIKXOO5-XGNRFWB-N54MCA2";
   };
 
   flake.modules.nixos.syncthing =
