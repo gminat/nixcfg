@@ -263,7 +263,12 @@
         brewCasks.tinycast
         brewCasks.bitwarden
         brewCasks.ticktick
+        brewCasks.whatsapp
         brewCasks.linearmouse
+        brewCasks.zed-delta
+        (brewCasks.rex-app.overrideAttrs {
+          dontCheckForBrokenSymlinks = true;
+        })
         (brewCasks.omniwm.overrideAttrs {
           postFixup = "find $out -name '._*' -delete";
         })

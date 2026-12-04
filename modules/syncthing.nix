@@ -10,6 +10,7 @@ let
       clients = [
         "industria"
         "fortitudo"
+        "ereader"
       ];
     };
     vaults = {
@@ -19,6 +20,7 @@ let
         "industria"
         "fortitudo"
         "phone"
+        "ereader"
       ];
     };
   };
@@ -73,6 +75,7 @@ in
     industria = null;
     fortitudo = "5RSNQ6S-74CNMJI-3SV34LF-ZG7DFIQ-VIL7NMP-CKHRD6M-JEEDAPJ-WK3QBA6";
     phone = "QYLFKVX-47DSAAO-TBOZSAC-LQ2Z7CB-2ZW7IHM-BIKXOO5-XGNRFWB-N54MCA2";
+    ereader = "2FZYX6K-2W2TVNJ-FVXF4VM-EFWSTEF-SCPRWU4-GOYEKZB-JIVJQBI-4L6DTA3";
   };
 
   flake.modules.nixos.syncthing =
